@@ -54,6 +54,17 @@ test('складає контейнер, який отримувач розши�
   assert.deepEqual(data, xml);
 });
 
+test('шифрує звіт справжнім сертифікатом ДПС так, що відправник сам його не прочитає', async () => {
+  const packed = await packReport(uapki, xml, {
+    fileName: 'report.xml',
+    taxpayerCode: '00000000',
+    recipientCert: file('dps-encryption-2025-2027.cer'),
+    allowExpiredCert: true,
+  });
+  await uapki.selectKey('keyAgreement');
+  await assert.rejects(uapki.decrypt(decodeBlocks(packed)[2]!.data), /OTHER_RECIPIENT/);
+});
+
 test('не підписує простроченим сертифікатом без явного дозволу', async () => {
   await uapki.selectKey('digitalSignature');
   await assert.rejects(uapki.sign(xml), UapkiError);
