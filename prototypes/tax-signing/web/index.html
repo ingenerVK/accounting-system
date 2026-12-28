@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Пробний підпис КЕП у браузері</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  label { display: block; margin: 1rem 0; }
+  input { display: block; margin-top: .25rem; font: inherit; max-width: 100%; }
+  button { font: inherit; padding: .5rem 1rem; }
+  output { display: block; margin-top: 1rem; white-space: pre-wrap; }
+</style>
+<h1>Пробний підпис КЕП у браузері</h1>
+<p>Ключ і пароль залишаються на цьому комп'ютері. Сторінка нікуди їх не надсилає.</p>
+<form id="form">
+  <label>Файл ключа (.p12, .pfx, .jks, .dat)<input type="file" id="key" required></label>
+  <label>Сертифікати підпису й шифрування (.cer), якщо їх немає у файлі ключа<input type="file" id="certs" accept=".cer,.crt" multiple></label>
+  <label>Пароль ключа<input type="password" id="password" autocomplete="off" required></label>
+  <label>Файл для підпису<input type="file" id="document" required></label>
+  <label><input type="checkbox" id="expired" style="display:inline"> Дозволити прострочений тестовий сертифікат</label>
+  <button>Підписати</button>
+</form>
+<output id="result" role="status"></output>
+<a id="download" hidden>Завантажити підписаний файл</a>
+<script type="module" src="./main.ts"></script>
+</html>
